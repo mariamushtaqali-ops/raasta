@@ -1,0 +1,33 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root { color-scheme: light; }
+html { scroll-behavior: smooth; }
+body { color: #0a1020; background: #fff; text-rendering: optimizeLegibility; }
+::selection { background: #dbe5ff; color: #1036a4; }
+
+@layer base {
+  * { @apply border-line; }
+  body { @apply antialiased; }
+  h1, h2, h3 { @apply tracking-[-0.035em]; }
+  a, button, input, select, textarea { @apply focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2; }
+}
+
+@layer components {
+  .container-page { @apply mx-auto w-full max-w-7xl px-5 sm:px-8 lg:px-10; }
+  .section-space { @apply py-20 sm:py-24 lg:py-32; }
+  .eyebrow { @apply mb-4 inline-flex items-center rounded-full border border-brand/15 bg-brand-light px-3 py-1.5 text-xs font-semibold uppercase tracking-[0.13em] text-brand; }
+  .field { @apply w-full rounded-xl border border-line bg-white px-4 py-3 text-[15px] text-ink shadow-sm transition placeholder:text-slate-400 hover:border-slate-300 focus:border-brand; }
+}
+
+.dot-grid {
+  background-image: radial-gradient(rgba(23,70,209,.12) 1px, transparent 1px);
+  background-size: 22px 22px;
+  mask-image: linear-gradient(to bottom, black, transparent 85%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+}
